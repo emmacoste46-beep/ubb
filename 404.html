@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#781e38">
+  <title>Erreur 404 — UBB Store</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+    :root { color-scheme:dark; --wine:#8b2142; --wine-dark:#6d1834; --blue:#11254b; --blue-deep:#09132b; --paper:#fff; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; background:var(--blue-deep); }
+    body { min-height:100vh; min-height:100svh; margin:0; color:var(--paper); background:var(--blue-deep); font-family:'DM Sans',Arial,sans-serif; }
+    a { color:inherit; }
+    .error-page { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; padding:calc(20px + env(safe-area-inset-top)) clamp(22px,6vw,88px) calc(22px + env(safe-area-inset-bottom)); position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 72% 45%,#1d3768 0%,#11254b 35%,#09132b 78%); }
+    .error-page:before, .error-page:after { content:""; position:absolute; z-index:-1; pointer-events:none; }
+    .error-page:before { top:-230px; right:-170px; width:660px; height:660px; border:1px solid rgba(255,255,255,.08); border-radius:50%; box-shadow:0 0 0 44px rgba(255,255,255,.018),0 0 0 102px rgba(255,255,255,.012); }
+    .error-page:after { left:0; right:0; bottom:0; height:7px; background:linear-gradient(90deg,var(--wine) 0 62%,#274a86 62% 100%); }
+    .topbar { width:min(100%,1240px); display:flex; align-items:center; justify-content:space-between; min-height:54px; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .brand img { display:block; width:45px; height:45px; object-fit:contain; }
+    .brand-name strong { display:block; font:800 17px 'Playfair Display',Georgia,serif; letter-spacing:.08em; line-height:1; }
+    .brand-name small { display:block; margin-top:5px; color:#c8d2e7; font-size:8px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .top-code { padding:9px 13px; border:1px solid rgba(255,255,255,.24); border-radius:2px; color:#d5deef; font-size:10px; font-weight:700; letter-spacing:.16em; }
+    .layout { width:min(100%,1240px); flex:1; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr); align-items:center; gap:clamp(28px,6vw,92px); padding:40px 0 54px; }
+    .visual { min-width:0; position:relative; display:grid; place-items:center; }
+    .visual:before { content:""; position:absolute; width:84%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(139,33,66,.5),rgba(139,33,66,.09) 60%,transparent 72%); filter:blur(8px); }
+    .visual:after { content:""; position:absolute; right:4%; bottom:10%; width:25%; height:16%; border:1px solid rgba(255,255,255,.28); transform:skewY(-18deg); }
+    .mascot { width:min(100%,500px); aspect-ratio:.96; position:relative; z-index:1; display:grid; place-items:center; overflow:hidden; border:1px solid rgba(255,255,255,.22); clip-path:polygon(15% 0,85% 0,100% 18%,100% 82%,80% 100%,20% 100%,0 82%,0 18%); background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.025)); box-shadow:0 35px 100px rgba(0,0,0,.32); }
+    .mascot img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(2.2); transform-origin:50% 18%; }
+    .content { min-width:0; max-width:500px; padding:20px 0; }
+    .code { margin:0 0 24px; color:#fff; font:800 clamp(104px,16vw,198px)/.76 'DM Sans',Arial,sans-serif; letter-spacing:-.1em; }
+    h1 { max-width:500px; margin:0; color:#fff; font:700 clamp(21px,3vw,31px)/1.32 'DM Sans',Arial,sans-serif; letter-spacing:-.035em; }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button { min-height:50px; display:inline-flex; align-items:center; justify-content:center; gap:11px; padding:14px 19px; border:1px solid transparent; border-radius:2px; color:#fff; background:var(--wine); text-decoration:none; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:700; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px); background:var(--wine-dark); }
+    .button.secondary { border-color:rgba(255,255,255,.36); background:transparent; }
+    .button.secondary:hover { background:rgba(255,255,255,.08); }
+    .button svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    @media (max-width:620px) {
+      .error-page { padding-left:20px; padding-right:20px; }
+      .topbar { min-height:46px; }
+      .brand img { width:39px; height:39px; }
+      .top-code { padding:8px 10px; font-size:9px; }
+      .layout { grid-template-columns:1fr; gap:6px; padding:18px 0 36px; }
+      .visual { width:min(100%,350px); justify-self:center; }
+      .mascot { width:clamp(235px,72vw,330px); }
+      .content { width:min(100%,420px); max-width:none; justify-self:center; padding:8px 0 0; text-align:center; }
+      .code { margin-bottom:14px; font-size:clamp(78px,22vw,110px); }
+      h1 { font-size:clamp(19px,5.4vw,24px); }
+      .actions { width:min(100%,360px); flex-direction:column; gap:9px; margin:22px auto 0; }
+      .button { width:100%; }
+    }
+    @media (max-height:700px) {
+      .layout { padding-top:18px; padding-bottom:28px; }
+      .mascot { width:clamp(220px,47vh,360px); }
+      .code { font-size:clamp(92px,13vw,160px); margin-bottom:17px; }
+      .actions { margin-top:21px; }
+    }
+    @media (max-width:620px) and (max-height:760px) { .layout { gap:0; padding-top:9px; padding-bottom:26px; } .mascot { width:clamp(195px,38vh,250px); } .code { font-size:78px; margin-bottom:10px; } .actions { margin-top:16px; } }
+    @media (prefers-reduced-motion:reduce) { .button { transition:none; } }
+  </style>
+</head>
+<body>
+  <main class="error-page" aria-labelledby="error-message">
+    <header class="topbar">
+      <a class="brand" href="./index.html#accueil" aria-label="Retour à l’accueil de la boutique UBB">
+        <img src="https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png" alt="">
+        <span class="brand-name"><strong>UBB</strong><small>Boutique des quais</small></span>
+      </a>
+      <span class="top-code">UBB&nbsp; / &nbsp;404</span>
+    </header>
+    <div class="layout">
+      <div class="visual" aria-hidden="true">
+        <div class="mascot">
+          <img src="https://shop.ubbrugby.com/1829-large_default/peluche-leo-ubb.jpg" alt="">
+        </div>
+      </div>
+      <section class="content">
+        <p class="code" aria-label="Erreur 404">404</p>
+        <h1 id="error-message">Grrrr... cette page n’existe plus ou le produit recherché n’est plus disponible !</h1>
+        <nav class="actions" aria-label="Navigation de la page d’erreur">
+          <a class="button" href="./index.html#accueil">Retour à la boutique <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="button secondary" href="./index.html#accueil">Retour à l'accueil</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
