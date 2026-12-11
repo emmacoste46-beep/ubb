@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10254b" />
+  <title>UBB Store des Quais — Les couleurs du cœur</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root { --navy:#11254b; --navy2:#1b315b; --wine:#781e38; --wine-dark:#54172e; --red:#b83d56; --cream:#f6f4f0; --paper:#fff; --ink:#15213a; --muted:#7d8492; --line:#e9e8e5; --gold:#d9b56b; --green:#56866f; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:'DM Sans',Arial,sans-serif; }
+    button, input, select { font:inherit; }
+    button { cursor:pointer; }
+    .shipline { min-height:34px; display:flex; align-items:center; justify-content:center; gap:9px; color:#fff; background:var(--navy); font-size:11px; letter-spacing:.13em; text-transform:uppercase; font-weight:700; }
+    .shipline .truck { color:#c8a45e; font-size:15px; }
+    header { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); border-bottom:1px solid #eee; }
+    .topbar { height:76px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 clamp(20px,5vw,74px); gap:25px; }
+    .utility { display:flex; gap:20px; align-items:center; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:#5d6676; }
+    .utility span { display:flex; align-items:center; gap:7px; }
+    .menu-toggle { display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; background:transparent; color:var(--navy); }
+    .menu-toggle svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--navy); text-decoration:none; }
+    .crest { width:52px; height:52px; flex:none; object-fit:contain; }
+    .brand-name { line-height:1; }
+    .brand-name strong { display:block; font:800 20px 'Playfair Display',Georgia,serif; letter-spacing:.06em; }
+    .brand-name small { display:block; margin-top:5px; font-size:8px; text-transform:uppercase; letter-spacing:.18em; font-weight:700; }
+    .right-tools { display:flex; justify-content:flex-end; align-items:center; gap:20px; }
+    .icon-btn { width:36px; height:36px; background:transparent; border:0; color:var(--navy); position:relative; display:grid; place-items:center; }
+    .icon-btn svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.6; fill:none; }
+    .cart-count { position:absolute; right:-3px; top:-2px; height:16px; min-width:16px; border-radius:20px; background:var(--wine); color:white; font-size:9px; display:grid; place-items:center; padding:0 4px; }
+    .menu { border-top:1px solid #f3f2ef; height:44px; display:flex; align-items:center; justify-content:center; gap:clamp(14px,2.2vw,32px); padding:0 18px; }
+    .menu a { color:#26344f; text-decoration:none; text-transform:uppercase; font-size:10px; font-weight:700; letter-spacing:.1em; white-space:nowrap; transition:color .2s; }
+    .menu a:hover { color:var(--wine); }
+    .menu .special { color:var(--wine); }
+    .menu a.active { color:var(--wine); }
+    .hero { padding:34px clamp(20px,5vw,74px) 0; background:#fff; }
+    .hero-inner { min-height:430px; overflow:hidden; position:relative; border-radius:3px; color:#fff; display:flex; align-items:center; background:linear-gradient(110deg,rgba(13,31,66,.98) 0%,rgba(17,37,75,.96) 47%,rgba(85,22,45,.78) 100%), url('https://shop.ubbrugby.com/img/site_home_page_64affc8653701.jpg') center/cover; }
+    .hero-inner:after { content:'UBB'; position:absolute; right:15%; bottom:-136px; color:rgba(255,255,255,.045); font:800 390px/1 'Playfair Display',Georgia,serif; letter-spacing:-.08em; pointer-events:none; }
+    .hero-copy { width:55%; position:relative; z-index:2; padding:50px 0 54px clamp(34px,6vw,90px); }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:#d4b675; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .eyebrow:before { content:''; width:26px; height:1px; background:currentColor; }
+    h1 { margin:17px 0 14px; max-width:510px; font:700 clamp(42px,5.2vw,72px)/.99 'Playfair Display',Georgia,serif; letter-spacing:-.035em; }
+    .hero-copy p { max-width:410px; margin:0; color:#d3daea; font-size:14px; line-height:1.7; }
+    .hero-actions { display:flex; align-items:center; gap:18px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:11px; padding:13px 19px; min-height:45px; border:1px solid transparent; color:var(--navy); background:#fff; text-decoration:none; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:700; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn.dark { background:var(--wine); color:#fff; }
+    .btn.dark:hover { background:#8d2643; }
+    .btn.line { background:transparent; border-color:rgba(255,255,255,.34); color:#fff; }
+    .btn svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    .hero-stamp { position:absolute; z-index:2; right:7%; bottom:25px; display:flex; flex-direction:column; align-items:center; justify-content:center; width:88px; height:88px; border:1px solid rgba(255,255,255,.55); border-radius:50%; color:white; transform:rotate(9deg); text-align:center; }
+    .hero-stamp b { color:var(--gold); font-size:14px; letter-spacing:2px; }
+    .hero-stamp span { margin-top:4px; font-size:8px; line-height:1.45; text-transform:uppercase; letter-spacing:.14em; }
+    .hero-product { position:absolute; z-index:1; right:12%; bottom:0; height:89%; width:32%; display:flex; justify-content:center; align-items:flex-end; padding:13px 8px 0; overflow:hidden; border-radius:180px 180px 0 0; background:#fff; box-shadow:0 -18px 65px rgba(255,255,255,.08); }
+    .hero-product img { max-height:100%; max-width:100%; object-fit:contain; filter:drop-shadow(0 15px 18px rgba(0,0,0,.22)); transform:rotate(-5deg) translateY(4px); mix-blend-mode:multiply; }
+    .hero-caption { position:absolute; z-index:2; right:2%; top:50%; transform:translateY(-50%) rotate(90deg); transform-origin:right center; color:rgba(255,255,255,.45); font-size:9px; letter-spacing:.28em; text-transform:uppercase; }
+    .perks { display:grid; grid-template-columns:repeat(3,1fr); padding:24px clamp(20px,9vw,130px); border-bottom:1px solid var(--line); gap:20px; }
+    .perk { display:flex; align-items:center; justify-content:center; gap:12px; color:var(--navy); }
+    .perk-icon { width:31px; height:31px; display:grid; place-items:center; border:1px solid #e7e3dc; border-radius:50%; color:var(--wine); font-size:14px; }
+    .perk b { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.09em; }
+    .perk small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
+    main { max-width:1440px; margin:0 auto; }
+    .section { padding:62px clamp(20px,5vw,74px) 24px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:23px; }
+    .kicker { color:var(--wine); font-size:9px; font-weight:700; letter-spacing:.19em; text-transform:uppercase; }
+    h2 { margin:7px 0 0; color:var(--navy); font:700 clamp(27px,3vw,38px)/1.1 'Playfair Display',Georgia,serif; letter-spacing:-.02em; }
+    .section-sub { margin:8px 0 0; color:var(--muted); font-size:12px; }
+    .text-link { display:flex; align-items:center; gap:9px; padding-bottom:4px; border-bottom:1px solid var(--wine); color:var(--wine); text-decoration:none; text-transform:uppercase; letter-spacing:.1em; font-weight:700; font-size:9px; white-space:nowrap; }
+    .text-link span { font-size:14px; }
+    .category-row { display:flex; align-items:center; gap:8px; overflow:auto; scrollbar-width:none; margin:0 0 21px; }
+    .category-row::-webkit-scrollbar { display:none; }
+    .chip { border:1px solid #e4e3e0; border-radius:40px; padding:9px 16px; background:white; color:#687183; font-size:10px; white-space:nowrap; transition:.2s; }
+    .chip.active, .chip:hover { color:#fff; border-color:var(--navy); background:var(--navy); }
+    .catalog-tools { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; color:#8a909b; font-size:10px; }
+    .catalog-tools select { border:0; color:var(--navy); background:white; font-size:10px; outline:0; }
+    .catalog-filters { display:flex; align-items:center; gap:18px; }
+    .catalog-filters label { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+    .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .product { min-width:0; position:relative; }
+    .product-image { height:clamp(200px,24vw,310px); position:relative; overflow:hidden; background:#f3f2f0; display:grid; place-items:center; }
+    .product-image img { display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; transition:transform .45s; }
+    .product:hover .product-image img { transform:scale(1.06); }
+    .product-image-link { width:100%; height:100%; display:grid; place-items:center; }
+    .badge { position:absolute; z-index:1; left:12px; top:12px; background:#fff; color:var(--wine); padding:6px 8px; font-size:8px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .quick-add { position:absolute; z-index:1; right:10px; bottom:10px; width:35px; height:35px; display:grid; place-items:center; border:0; border-radius:50%; color:white; background:var(--navy); font-size:21px; line-height:1; transition:background .2s, transform .2s; }
+    .quick-add:hover { background:var(--wine); transform:scale(1.06); }
+    .product-info { padding:12px 2px 9px; }
+    .product-cat { color:#8c919b; font-size:8px; letter-spacing:.1em; text-transform:uppercase; }
+    .product-name { min-height:33px; margin:6px 0 7px; color:var(--navy); font-size:11px; line-height:1.5; font-weight:700; }
+    .product-name a { color:inherit; text-decoration:none; }
+    .product-name a:hover { color:var(--wine); }
+    .price { color:var(--navy); font-size:12px; font-weight:700; }
+    .price del { margin-right:6px; color:#9298a1; font-size:10px; font-weight:400; }
+    .product-detail-link { display:inline-flex; align-items:center; gap:7px; margin-top:8px; padding-bottom:3px; border-bottom:1px solid #d8cbd0; color:var(--wine); text-decoration:none; text-transform:uppercase; letter-spacing:.08em; font-size:8px; font-weight:700; transition:gap .2s,border-color .2s; }
+    .product-detail-link:hover { gap:11px; border-color:var(--wine); }
+    .heart { position:absolute; right:12px; top:12px; z-index:2; border:0; background:transparent; font-size:19px; line-height:1; color:#777; }
+    .heart.on { color:var(--wine); }
+    .promo-banner { margin:58px clamp(20px,5vw,74px) 30px; min-height:210px; background:linear-gradient(100deg,#691932,#8f2e49 55%,#152e57); color:white; display:flex; align-items:center; justify-content:space-between; padding:34px clamp(28px,6vw,85px); position:relative; overflow:hidden; }
+    .promo-banner:after { content:'20'; position:absolute; right:25%; top:-76px; color:rgba(255,255,255,.07); font:800 260px/1 'Playfair Display',Georgia,serif; }
+    .promo-text { position:relative; z-index:1; }
+    .promo-text .kicker { color:#e4c577; }
+    .promo-text h2 { color:white; max-width:500px; font-size:35px; }
+    .promo-text p { max-width:430px; color:#eadfe3; font-size:12px; line-height:1.65; }
+    .promo-mark { position:relative; z-index:1; margin-left:25px; text-align:center; font-size:10px; text-transform:uppercase; letter-spacing:.18em; color:#e5c578; }
+    .promo-mark b { display:block; color:white; font:700 45px 'Playfair Display',Georgia,serif; }
+    .club-card { padding:30px clamp(20px,5vw,74px) 72px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .club-panel { min-height:175px; padding:28px 30px; background:var(--cream); display:flex; align-items:center; justify-content:space-between; }
+    .club-panel.darkpanel { background:var(--navy); color:white; }
+    .club-panel h3 { max-width:240px; margin:0 0 8px; font:700 22px/1.1 'Playfair Display',Georgia,serif; }
+    .club-panel p { max-width:270px; margin:0; color:#788092; font-size:11px; line-height:1.6; }
+    .club-panel.darkpanel p { color:#d6dbea; }
+    .panel-icon { width:75px; height:75px; flex:none; display:grid; place-items:center; border:1px solid rgba(120,30,56,.24); border-radius:50%; color:var(--wine); font-size:28px; }
+    .darkpanel .panel-icon { color:#d4b675; border-color:rgba(212,182,117,.45); }
+    footer { background:#101f3c; color:#fff; padding:36px clamp(20px,5vw,74px) 26px; }
+    .footer-top { display:grid; grid-template-columns:1.4fr 1fr 1fr 1.4fr; gap:25px; padding-bottom:28px; border-bottom:1px solid rgba(255,255,255,.16); }
+    .footer-brand p, .footer-col a, .footer-col p { color:#c0c7d5; font-size:10px; line-height:1.8; text-decoration:none; }
+    .footer-col h4 { margin:4px 0 12px; color:#dfc27f; text-transform:uppercase; font-size:9px; letter-spacing:.13em; }
+    .footer-col a { display:block; margin:5px 0; }
+    .footer-bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; padding-top:18px; color:#aab2c2; font-size:9px; }
+    .footer-bottom a { color:inherit; }
+    .backdrop { display:none; position:fixed; inset:0; z-index:10; background:rgba(11,20,39,.45); }
+    .drawer { position:fixed; z-index:11; top:0; right:0; bottom:0; width:min(410px,100%); background:#fff; transform:translateX(105%); transition:transform .3s ease; display:flex; flex-direction:column; box-shadow:-12px 0 40px rgba(17,31,57,.15); }
+    .drawer.open { transform:translateX(0); }
+    .category-drawer { width:min(460px,100%); }
+    .category-menu { flex:1; overflow:auto; padding:10px 22px 28px; }
+    .category-section { padding:8px 0 12px; border-bottom:1px solid var(--line); }
+    .category-root, .category-option, .all-categories { width:100%; display:flex; align-items:center; justify-content:space-between; padding:10px 0; border:0; background:transparent; color:var(--navy); text-align:left; }
+    .category-root { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .category-root.special { color:var(--wine); }
+    .category-count { color:#969ba5; font-size:9px; font-weight:500; }
+    .category-children { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+    .category-option { padding:8px 0; color:#626c7d; font-size:10px; }
+    .category-option.active, .category-root.active, .all-categories.active { color:var(--wine); font-weight:700; }
+    .all-categories { margin-bottom:4px; padding:13px 0; border-bottom:1px solid var(--line); font-size:11px; font-weight:800; }
+    .drawer-head { display:flex; align-items:center; justify-content:space-between; padding:24px; border-bottom:1px solid var(--line); }
+    .drawer-head h3 { margin:0; font:700 24px 'Playfair Display',Georgia,serif; color:var(--navy); }
+    .close { border:0; background:transparent; font-size:24px; color:var(--navy); }
+    .cart-progress { padding:19px 24px; font-size:11px; line-height:1.5; color:#576176; }
+    .progress-bar { height:5px; margin-top:11px; background:#ecebe8; border-radius:8px; overflow:hidden; }
+    .progress-bar span { display:block; height:100%; width:0; background:var(--wine); transition:width .3s; }
+    .cart-lines { padding:0 24px; overflow:auto; flex:1; }
+    .empty { padding:55px 10px; text-align:center; color:#818899; font-size:12px; }
+    .cart-line { display:grid; grid-template-columns:62px 1fr auto; gap:13px; align-items:center; padding:13px 0; border-bottom:1px solid var(--line); }
+    .cart-thumb { width:62px; height:68px; background:var(--cream); object-fit:contain; mix-blend-mode:multiply; }
+    .cart-line b { display:block; font-size:11px; color:var(--navy); line-height:1.4; }
+    .cart-line small { color:var(--muted); font-size:10px; }
+    .cart-line .remove { display:block; margin-top:5px; padding:0; border:0; background:none; color:var(--wine); font-size:9px; text-decoration:underline; }
+    .cart-foot { padding:22px 24px; border-top:1px solid var(--line); }
+    .subtotal { display:flex; justify-content:space-between; margin-bottom:15px; font-size:12px; font-weight:700; color:var(--navy); }
+    .checkout { width:100%; border:0; padding:15px; color:#fff; background:var(--wine); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .search-box { display:none; padding:14px clamp(20px,5vw,74px); border-top:1px solid var(--line); }
+    .search-box.open { display:block; }
+    .search-box input { width:100%; border:0; outline:0; color:var(--navy); font-size:13px; padding:8px 0; }
+    .toast { position:fixed; z-index:20; left:50%; bottom:25px; transform:translate(-50%,15px); opacity:0; pointer-events:none; padding:12px 18px; background:var(--navy); color:white; font-size:11px; box-shadow:0 6px 20px #1113; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .error-screen { display:none; }
+    body.error-mode { min-height:100svh; background:#09132b; color:#fff; }
+    body.error-mode .shipline, body.error-mode > header, body.error-mode #categoryBackdrop, body.error-mode #categoryDrawer, body.error-mode #accueil, body.error-mode > footer, body.error-mode #backdrop, body.error-mode #drawer, body.error-mode #toast { display:none !important; }
+    body.error-mode .error-screen { min-height:100svh; display:flex; flex-direction:column; align-items:center; padding:calc(20px + env(safe-area-inset-top)) clamp(22px,6vw,88px) calc(22px + env(safe-area-inset-bottom)); overflow:hidden; position:relative; isolation:isolate; background:radial-gradient(ellipse at 72% 45%,#1d3768 0%,#11254b 35%,#09132b 78%); }
+    .error-screen:before, .error-screen:after { content:""; position:absolute; z-index:-1; pointer-events:none; }
+    .error-screen:before { top:-230px; right:-170px; width:660px; height:660px; border:1px solid rgba(255,255,255,.08); border-radius:50%; box-shadow:0 0 0 44px rgba(255,255,255,.018),0 0 0 102px rgba(255,255,255,.012); }
+    .error-screen:after { left:0; right:0; bottom:0; height:7px; background:linear-gradient(90deg,var(--wine) 0 62%,#274a86 62% 100%); }
+    .error-topbar { width:min(100%,1240px); display:flex; justify-content:space-between; align-items:center; min-height:54px; }
+    .error-brand { display:inline-flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .error-brand img { display:block; width:45px; height:45px; object-fit:contain; }
+    .error-brand strong { display:block; font:800 17px 'Playfair Display',Georgia,serif; letter-spacing:.08em; line-height:1; }
+    .error-brand small { display:block; margin-top:5px; color:#c8d2e7; font-size:8px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .error-top-code { padding:9px 13px; border:1px solid rgba(255,255,255,.24); border-radius:2px; color:#d5deef; font-size:10px; font-weight:700; letter-spacing:.16em; }
+    .error-layout { width:min(100%,1240px); flex:1; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr); align-items:center; gap:clamp(28px,6vw,92px); padding:40px 0 54px; }
+    .error-visual { min-width:0; position:relative; display:grid; place-items:center; }
+    .error-visual:before { content:""; position:absolute; width:84%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(139,33,66,.5),rgba(139,33,66,.09) 60%,transparent 72%); filter:blur(8px); }
+    .error-visual:after { content:""; position:absolute; right:4%; bottom:10%; width:25%; height:16%; border:1px solid rgba(255,255,255,.28); transform:skewY(-18deg); }
+    .error-mascot { width:min(100%,500px); aspect-ratio:.96; position:relative; z-index:1; display:grid; place-items:center; overflow:hidden; border:1px solid rgba(255,255,255,.22); clip-path:polygon(15% 0,85% 0,100% 18%,100% 82%,80% 100%,20% 100%,0 82%,0 18%); background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.025)); box-shadow:0 35px 100px rgba(0,0,0,.32); }
+    .error-mascot img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(2.2); transform-origin:50% 18%; }
+    .error-copy { min-width:0; max-width:500px; padding:20px 0; }
+    .error-code { margin:0 0 24px; color:#fff; font:800 clamp(104px,16vw,198px)/.76 'DM Sans',Arial,sans-serif; letter-spacing:-.1em; }
+    .error-message { max-width:500px; margin:0; color:#fff; font:700 clamp(21px,3vw,31px)/1.32 'DM Sans',Arial,sans-serif; letter-spacing:-.035em; }
+    .error-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .error-actions .btn { min-height:50px; border-radius:2px; }
+    .error-actions .btn.dark { background:var(--wine); }
+    .error-actions .btn.outline { border-color:rgba(255,255,255,.36); color:#fff; background:transparent; }
+    .error-actions .btn.outline:hover { background:rgba(255,255,255,.08); }
+    @media (max-width:700px) { body.error-mode .error-screen { padding-left:20px; padding-right:20px; } .error-topbar { min-height:46px; } .error-brand img { width:39px; height:39px; } .error-top-code { padding:8px 10px; font-size:9px; } .error-layout { grid-template-columns:1fr; gap:6px; padding:18px 0 36px; } .error-visual { width:min(100%,350px); justify-self:center; } .error-mascot { width:clamp(235px,72vw,330px); } .error-copy { width:min(100%,420px); max-width:none; justify-self:center; padding:8px 0 0; text-align:center; } .error-code { margin-bottom:14px; font-size:clamp(78px,22vw,110px); } .error-message { font-size:clamp(19px,5.4vw,24px); } .error-actions { width:min(100%,360px); flex-direction:column; gap:9px; margin:22px auto 0; } .error-actions .btn { width:100%; } }
+    @media (max-height:700px) { .error-layout { padding-top:18px; padding-bottom:28px; } .error-mascot { width:clamp(220px,47vh,360px); } .error-code { font-size:clamp(92px,13vw,160px); margin-bottom:17px; } .error-actions { margin-top:21px; } }
+    @media (max-width:700px) and (max-height:760px) { .error-layout { gap:0; padding-top:9px; padding-bottom:26px; } .error-mascot { width:clamp(195px,38vh,250px); } .error-code { font-size:78px; margin-bottom:10px; } .error-actions { margin-top:16px; } }
+    @media (max-width:900px) { .topbar { grid-template-columns:40px 1fr auto; height:66px; } .utility { display:flex; grid-column:1; gap:0; } .utility span { display:none; } .brand { grid-column:2; justify-self:center; } .right-tools { grid-column:3; } .menu { overflow-x:auto; justify-content:flex-start; height:42px; } .hero-inner { min-height:390px; } .hero-copy { width:66%; padding-left:36px; } .hero-product { right:0; width:42%; height:81%; } .hero-stamp { right:3%; width:72px; height:72px; } .footer-top { grid-template-columns:1fr 1fr; } }
+    @media (max-width:620px) { .shipline { font-size:9px; min-height:32px; } .topbar { padding:0 16px; } .crest { width:42px; height:42px; } .brand-name strong { font-size:17px; } .brand-name small { font-size:7px; } .right-tools { gap:8px; } .menu { padding:0 16px; gap:23px; } .menu a { font-size:9px; } .hero { padding:14px 12px 0; } .hero-inner { min-height:500px; align-items:flex-start; background-position:58% center; } .hero-copy { width:100%; padding:36px 24px; } h1 { max-width:340px; font-size:49px; } .hero-copy p { max-width:320px; font-size:12px; } .hero-product { width:68%; height:56%; right:8%; bottom:0; opacity:.9; } .hero-inner:after { font-size:260px; right:8%; bottom:-80px; } .hero-stamp { right:7%; bottom:20px; width:68px; height:68px; } .hero-caption { display:none; } .perks { padding:19px 16px; grid-template-columns:1fr; gap:14px; } .perk { justify-content:flex-start; } .perk-icon { width:28px; height:28px; } .section { padding:44px 16px 18px; } .section-heading { align-items:flex-start; } .section-heading .text-link { margin-top:17px; } .section-sub { font-size:11px; } .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 10px; } .product-image { height:clamp(180px,56vw,260px); } .product-name { font-size:10px; min-height:31px; } .promo-banner { margin:34px 12px 16px; padding:27px 22px; min-height:200px; } .promo-text h2 { font-size:28px; } .promo-text p { max-width:270px; font-size:10px; } .promo-mark { display:none; } .club-card { padding:15px 12px 48px; grid-template-columns:1fr; gap:10px; } .club-panel { min-height:145px; padding:22px; } .club-panel h3 { font-size:20px; } .panel-icon { width:58px; height:58px; font-size:22px; } .footer-top { grid-template-columns:1fr 1fr; gap:16px; } .footer-brand { grid-column:1/-1; } .footer-bottom { flex-direction:column; gap:8px; } }
+    @media (max-width:620px) { .catalog-tools { align-items:flex-start; gap:8px; flex-direction:column; } .catalog-filters { width:100%; justify-content:space-between; gap:8px; } .catalog-filters label { font-size:9px; } .catalog-tools select { max-width:160px; font-size:9px; } }
+    /* Carrousel, campagne Europe et histoire du club réunis à la boutique. */
+    .ubb-carousel { max-width:1440px; margin:18px auto 0; padding:0 clamp(20px,5vw,74px) 25px; }
+    .ubb-carousel-viewport { position:relative; overflow:hidden; aspect-ratio:2.25; background:#15213a; }
+    .ubb-carousel-track { display:flex; width:100%; height:100%; transition:transform .55s ease; }
+    .ubb-carousel-slide { position:relative; flex:0 0 100%; min-width:0; height:100%; }
+    .ubb-carousel-slide:after { content:""; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(8,18,37,.7)); pointer-events:none; }
+    .ubb-carousel-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+    .ubb-carousel-caption { position:absolute; z-index:1; left:25px; bottom:22px; color:#fff; font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; text-shadow:0 2px 8px #0009; }
+    .ubb-carousel-arrow { position:absolute; z-index:2; top:50%; transform:translateY(-50%); width:40px; height:40px; border:1px solid #ffffffaa; border-radius:50%; background:#ffffffdf; color:var(--wine); font-size:24px; line-height:1; }
+    .ubb-carousel-arrow.prev { left:14px; } .ubb-carousel-arrow.next { right:14px; }
+    .ubb-carousel-dots { display:flex; justify-content:center; gap:9px; padding-top:12px; }
+    .ubb-carousel-dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#c9ccd2; }
+    .ubb-carousel-dot[aria-current="true"] { background:var(--wine); transform:scale(1.2); }
+    .europe-feature { max-width:1292px; min-height:300px; margin:58px auto 16px; padding:0 clamp(20px,5vw,74px); display:grid; grid-template-columns:1fr 1fr; }
+    .europe-feature-art { min-height:300px; overflow:hidden; background:#d8dfe5; }
+    .europe-feature-art img { display:block; width:100%; height:100%; min-height:300px; object-fit:cover; }
+    .europe-feature-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:36px clamp(25px,5vw,64px); background:var(--cream); }
+    .europe-feature-copy .kicker { color:var(--wine); }
+    .europe-feature-copy h2 { margin:11px 0 12px; color:var(--navy); font:700 clamp(30px,3.8vw,46px)/1.02 'Playfair Display',Georgia,serif; }
+    .europe-feature-copy p { max-width:420px; margin:0 0 20px; color:#60697a; font-size:12px; line-height:1.75; }
+    .ubb-history { max-width:1292px; margin:0 auto; padding:52px clamp(20px,5vw,74px) 22px; color:var(--ink); }
+    .ubb-history-intro { max-width:760px; margin:0 auto 30px; text-align:center; }
+    .ubb-history-intro h2 { margin:12px 0; font:700 clamp(31px,4.2vw,48px)/1.08 'Playfair Display',Georgia,serif; text-transform:uppercase; color:var(--navy); }
+    .ubb-history-intro p { max-width:680px; margin:0 auto; color:#625f60; font-size:13px; line-height:1.75; }
+    .ubb-history-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:0 0 30px; }
+    .ubb-history-photo { position:relative; display:block; aspect-ratio:1.55; overflow:hidden; background:var(--navy); color:#fff; }
+    .ubb-history-photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+    .ubb-history-photo:hover img { transform:scale(1.035); }
+    .ubb-history-photo:after { content:""; position:absolute; inset:42% 0 0; background:linear-gradient(transparent,rgba(7,19,40,.84)); }
+    .ubb-history-photo span { position:absolute; z-index:1; left:16px; right:14px; bottom:14px; color:#fff; font-size:13px; font-weight:700; line-height:1.25; text-transform:uppercase; }
+    .ubb-history-photo:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .ubb-history-trophies { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+    .ubb-history-trophy { min-height:180px; padding:20px 18px; border:1px solid var(--line); background:var(--cream); }
+    .ubb-history-trophy.featured { border-color:var(--wine); background:var(--wine); color:#fff; }
+    .ubb-history-trophy .stars { display:block; color:#e5ca8d; font-size:13px; letter-spacing:3px; }
+    .ubb-history-trophy .count { display:block; margin:3px 0 5px; color:var(--wine); font:700 46px/.95 'Playfair Display',Georgia,serif; }
+    .ubb-history-trophy.featured .count { color:#fff; }
+    .ubb-history-trophy h3 { margin:8px 0 5px; font-size:14px; line-height:1.3; text-transform:uppercase; }
+    .ubb-history-trophy p { margin:0 0 10px; font-size:11px; }
+    .ubb-history-trophy small { color:var(--muted); font-size:9px; }
+    .ubb-history-trophy.featured small { color:#f2e9ec; }
+    .ubb-history-heritage { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:14px 0 36px; }
+    .ubb-history-heritage>div { padding:15px 18px; border-left:3px solid var(--gold); background:#faf9f7; }
+    .ubb-history-heritage span { color:var(--wine); font-size:12px; font-weight:700; text-transform:uppercase; }
+    .ubb-history-heritage p { margin:7px 0 0; color:#656164; font-size:10px; line-height:1.6; }
+    .ubb-history-timeline { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:15px; padding:0; margin:0; list-style:none; }
+    .ubb-history-timeline li { padding:14px 11px 0; border-top:2px solid var(--wine); }
+    .ubb-history-timeline time { color:var(--wine); font:700 23px 'Playfair Display',Georgia,serif; }
+    .ubb-history-timeline h3 { margin:8px 0 6px; color:var(--navy); font-size:11px; line-height:1.3; text-transform:uppercase; }
+    .ubb-history-timeline p { margin:0; color:#666; font-size:10px; line-height:1.6; }
+    .quais-visit { max-width:1292px; margin:0 auto; padding:22px clamp(20px,5vw,74px) 60px; }
+    .quais-visit-card { display:flex; align-items:center; justify-content:space-between; gap:22px; padding:27px 32px; background:var(--wine); color:#fff; }
+    .quais-visit-card h2 { margin:0 0 6px; color:#fff; font:700 23px 'Playfair Display',Georgia,serif; text-transform:uppercase; }
+    .quais-visit-card p { margin:0; color:#f2e9ec; font-size:11px; line-height:1.65; }
+    .quais-visit-card .btn { flex:none; white-space:nowrap; }
+    @media (max-width:850px) {
+      .ubb-carousel-viewport { aspect-ratio:1.8; }
+      .ubb-history-trophies { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ubb-history-timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ubb-history-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ubb-history-photo:last-child { grid-column:1/-1; }
+    }
+    @media (max-width:620px) {
+      .ubb-carousel { margin-top:10px; padding:0 14px 18px; }
+      .ubb-carousel-viewport { aspect-ratio:1.45; }
+      .ubb-carousel-arrow { width:34px; height:34px; }
+      .ubb-carousel-arrow.prev { left:9px; } .ubb-carousel-arrow.next { right:9px; }
+      .ubb-carousel-caption { left:14px; bottom:14px; font-size:9px; }
+      .europe-feature { grid-template-columns:1fr; margin:34px 12px 10px; padding:0; }
+      .europe-feature-art,.europe-feature-art img { min-height:0; height:auto; aspect-ratio:1.45; }
+      .europe-feature-copy { padding:26px 23px; }
+      .europe-feature-copy h2 { font-size:34px; }
+      .ubb-history { padding:38px 16px 12px; }
+      .ubb-history-intro { margin-bottom:22px; }
+      .ubb-history-intro p { font-size:11px; }
+      .ubb-history-gallery { grid-template-columns:1fr; gap:10px; margin-bottom:24px; }
+      .ubb-history-photo:last-child { grid-column:auto; }
+      .ubb-history-photo { aspect-ratio:1.6; }
+      .ubb-history-photo span { font-size:11px; }
+      .ubb-history-trophies { gap:9px; }
+      .ubb-history-trophy { min-height:155px; padding:14px 12px; }
+      .ubb-history-trophy .count { font-size:38px; }
+      .ubb-history-trophy h3 { font-size:10px; }
+      .ubb-history-trophy p { font-size:10px; }
+      .ubb-history-heritage { grid-template-columns:1fr; gap:8px; margin:11px 0 27px; }
+      .ubb-history-timeline { grid-template-columns:1fr; gap:12px; }
+      .ubb-history-timeline li { padding:10px 0 0; }
+      .quais-visit { padding:14px 12px 42px; }
+      .quais-visit-card { align-items:flex-start; flex-direction:column; padding:22px; }
+      .quais-visit-card h2 { font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shipline"><span class="truck">✦</span> Livraison offerte dès 80 € d'achat <span class="truck">✦</span></div>
+  <header>
+    <div class="topbar">
+      <div class="utility"><button class="menu-toggle" id="menuToggle" aria-label="Ouvrir toutes les catégories" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span>⌖ Bordeaux · France</span><span>Une boutique de supporters</span></div>
+      <a class="brand" href="#accueil" aria-label="Boutique UBB, accueil">
+        <img class="crest" src="https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png" alt="Logo officiel de l’UBB à deux étoiles">
+        <span class="brand-name"><strong>UBB</strong><small>Boutique des quais</small></span>
+      </a>
+      <div class="right-tools">
+        <button class="icon-btn" id="searchToggle" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg></button>
+        <button class="icon-btn" aria-label="Mon compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4.2 2.8-6.3 7-6.3s6.5 2.1 7 6.3"/></svg></button>
+        <button class="icon-btn" id="cartToggle" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.4 12H5.4L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="menu" id="categoryNav" aria-label="Catégories boutique"></nav>
+    <div class="search-box" id="searchBox"><input type="search" id="searchInput" placeholder="Rechercher un maillot, un accessoire…" aria-label="Rechercher un produit"></div>
+  </header>
+  <main class="error-screen" id="error-screen" aria-labelledby="error-title">
+    <div class="error-topbar">
+      <a class="error-brand" href="#accueil" aria-label="Retour à l’accueil de la boutique UBB">
+        <img src="https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png" alt="">
+        <span><strong>UBB</strong><small>Boutique des quais</small></span>
+      </a>
+      <span class="error-top-code">UBB&nbsp; / &nbsp;404</span>
+    </div>
+    <div class="error-layout">
+      <div class="error-visual" aria-hidden="true">
+        <div class="error-mascot">
+          <img src="https://shop.ubbrugby.com/1829-large_default/peluche-leo-ubb.jpg" alt="">
+        </div>
+      </div>
+      <section class="error-copy">
+        <p class="error-code" aria-label="Erreur 404">404</p>
+        <h1 class="error-message" id="error-title">Grrrr... cette page n’existe plus ou le produit recherché n’est plus disponible !</h1>
+        <div class="error-actions">
+          <a class="btn dark" href="#accueil">Retour à la boutique <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn outline" href="#accueil">Retour à l'accueil</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="backdrop" id="categoryBackdrop"></div>
+  <aside class="drawer category-drawer" id="categoryDrawer" aria-label="Toutes les catégories de la boutique">
+    <div class="drawer-head"><h3>La boutique UBB</h3><button class="close" id="closeCategories" aria-label="Fermer les catégories">×</button></div>
+    <div class="category-menu" id="categoryMenu"></div>
+  </aside>
+  <main id="accueil">
+    <section class="ubb-carousel" aria-label="Photos de l'UBB">
+      <div class="ubb-carousel-viewport" aria-roledescription="carrousel">
+        <div class="ubb-carousel-track" id="ubb-carousel-track" aria-live="off">
+          <div class="ubb-carousel-slide" role="group" aria-roledescription="diapositive" aria-label="1 sur 2"><img src="https://www.ubb.link/application/uploads/idev_slideshow/1/thumbs/thumb_home_top_slideshow_768x500_up_dsc07794.jpg" alt="Les supporters de l'UBB célèbrent leur équipe dans les rues de Bordeaux" fetchpriority="high"><span class="ubb-carousel-caption">La passion bordelaise</span></div>
+          <div class="ubb-carousel-slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 2" aria-hidden="true"><img src="https://www.ubb.link/application/uploads/idev_slideshow/1/thumbs/thumb_home_top_slideshow_768x500_up_dsc08435-2.jpg" alt="Les supporters brandissent les drapeaux de l'UBB dans les tribunes" loading="lazy"><span class="ubb-carousel-caption">Tous derrière l'UBB</span></div>
+        </div>
+        <button class="ubb-carousel-arrow prev" type="button" data-ubb-carousel-prev aria-label="Photo précédente">‹</button>
+        <button class="ubb-carousel-arrow next" type="button" data-ubb-carousel-next aria-label="Photo suivante">›</button>
+      </div>
+      <div class="ubb-carousel-dots" aria-label="Choisir une photo"><button class="ubb-carousel-dot" type="button" data-ubb-carousel-dot="0" aria-label="Afficher la photo 1" aria-current="true"></button><button class="ubb-carousel-dot" type="button" data-ubb-carousel-dot="1" aria-label="Afficher la photo 2" aria-current="false"></button></div>
+    </section>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Les collections du moment</div>
+          <h1>Les couleurs<br>du cœur.</h1>
+          <p>Découvre les collections 20 ans, Noël, New Era, Bombers Original et sweats, aux couleurs de l’Union Bordeaux Bègles.</p>
+          <div class="hero-actions"><a class="btn dark" href="#produits">Découvrir la collection <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn line" href="#histoire">Notre histoire</a></div>
+        </div>
+        <div class="hero-product"><img src="https://shop.ubbrugby.com/6287-medium_default/pull-noel-ubb.jpg" alt="Pull de Noël UBB" /></div>
+        <div class="hero-stamp"><b>★★</b><span>Fiers de<br>nos couleurs</span></div>
+        <div class="hero-caption">Union Bordeaux Bègles · Depuis 2006</div>
+      </div>
+    </section>
+    <section class="perks" aria-label="Services">
+      <div class="perk"><span class="perk-icon">↗</span><div><b>Livraison offerte</b><small>Dès 80 € d'achat</small></div></div>
+      <div class="perk"><span class="perk-icon">↻</span><div><b>Échanges faciles</b><small>Retours sous 30 jours</small></div></div>
+      <div class="perk"><span class="perk-icon">♧</span><div><b>100 % UBB</b><small>Les couleurs du club, toute l'année</small></div></div>
+    </section>
+    <section class="section" id="produits">
+      <div class="section-heading"><div><div class="kicker">Nouveautés en boutique</div><h2>Les dernières collections</h2><p class="section-sub">20 ans, Noël, New Era, Bombers Original et sweats — avec tous les autres articles UBB.</p></div><a class="text-link" href="#produits">Voir la collection <span>→</span></a></div>
+      <div class="category-row" id="chips"><button class="chip active" data-filter="Tous">Tout voir</button><button class="chip" data-filter="Nouveautés">Nouveautés</button><button class="chip" data-filter="Collection 20 Ans">Collection 20 Ans</button><button class="chip" data-filter="Noël">Noël</button><button class="chip" data-filter="New Era">New Era</button><button class="chip" data-filter="Bombers Original">Bombers Original</button><button class="chip" data-filter="Collection Sweats">Collection Sweats</button><button class="chip" data-filter="Maillots">Maillots</button><button class="chip" data-filter="Textile">Textile</button><button class="chip" data-filter="Accessoires">Accessoires</button></div>
+      <div class="catalog-tools"><span id="resultCount">Articles</span><div class="catalog-filters"><label>Catégorie&nbsp;<select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="">Toutes</option></select></label><label>Trier par&nbsp; <select id="sort"><option value="featured">À la une</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option></select></label></div></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+    <section class="promo-banner" id="champions">
+      <div class="promo-text"><div class="kicker">Collection 20 Ans</div><h2>Vingt ans, une même passion.</h2><p>Une collection anniversaire inspirée de l’histoire de l’Union Bordeaux Bègles, à retrouver avec Noël, New Era, Bombers Original et les sweats du club.</p><a class="btn" href="#produits" data-promo-filter="Collection 20 Ans">Voir la collection anniversaire <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <div class="promo-mark"><b>★★</b>Une seule équipe<br>Une ville entière</div>
+    </section>
+    <section class="europe-feature" aria-labelledby="europe-title">
+      <div class="europe-feature-art"><img src="https://www.ubb.link/application/uploads/files/2026-2027/MAILLOTS/1%20%282%29.png" alt="Trois joueurs de l’UBB portent le maillot Third Europe 2026/27" loading="lazy"></div>
+      <div class="europe-feature-copy"><div class="kicker">Coupe d'Europe · saison 2026/27</div><h2 id="europe-title">Deux étoiles.<br>Une équipe.</h2><p>Le maillot européen porté par les joueurs de l'Union Bordeaux Bègles. Deux sacres, une même ferveur bordelaise.</p><a class="btn dark" href="#histoire">Découvrir notre histoire</a></div>
+    </section>
+    <section class="ubb-history" id="histoire" aria-labelledby="history-title">
+      <div class="ubb-history-intro">
+        <span class="kicker">Des racines girondines</span>
+        <h2 id="history-title">Une histoire de rugby,<br>de Bordeaux et de titres</h2>
+        <p>Née en 2006 de l’union du Stade Bordelais et du CABBG, l’UBB porte l’héritage de neuf titres de champion de France et a conquis deux titres européens.</p>
+      </div>
+      <div class="ubb-history-gallery" role="group" aria-label="Photographies officielles de l’UBB">
+        <a class="ubb-history-photo" href="https://www.ubbrugby.com/actualites/10624-decouvrez-la-photo-officielle-2026-2027-de-l-ubb.html" target="_blank" rel="noopener noreferrer"><img src="https://www.ubbrugby.com/application/uploads/files/2026-2027/PHOTO-EQUIPE%20%281%29.jpg" alt="Photo officielle de l’effectif 2026–2027 de l’UBB au stade Chaban-Delmas" loading="lazy"><span>Effectif officiel · 2026–2027</span></a>
+        <a class="ubb-history-photo" href="https://www.ubb.link/actualites/10468-l-ubb-conclut-sa-preparation-par-une-large-victoire-face-a-pau-a-chaban.html" target="_blank" rel="noopener noreferrer"><img src="https://www.ubb.link/application/uploads/files/2026-2027/PRESAISON/DSC04379-2.jpg" alt="Hugo Reus lors du match de préparation de l’UBB à Chaban-Delmas en août 2026" loading="lazy"><span>Hugo Reus à Chaban · août 2026</span></a>
+        <a class="ubb-history-photo" href="https://www.ubb.link/actualites/10468-l-ubb-conclut-sa-preparation-par-une-large-victoire-face-a-pau-a-chaban.html" target="_blank" rel="noopener noreferrer"><img src="https://www.ubb.link/application/uploads/files/2026-2027/PRESAISON/DSC04601.jpg" alt="Cameron Woki célèbre son doublé lors du match de l’UBB à Chaban-Delmas en août 2026" loading="lazy"><span>Le doublé de Cameron Woki · Chaban 2026</span></a>
+      </div>
+      <div class="ubb-history-trophies" aria-label="Palmarès de l’UBB et de ses clubs fondateurs">
+        <article class="ubb-history-trophy featured"><span class="stars" aria-hidden="true">★★</span><span class="count">2</span><h3>Champions d’Europe</h3><p>2025 · 2026</p><small>Union Bordeaux Bègles</small></article>
+        <article class="ubb-history-trophy"><span class="count">9</span><h3>Championnats de France</h3><p>Le palmarès des clubs fondateurs</p><small>Stade Bordelais + CABBG</small></article>
+        <article class="ubb-history-trophy"><span class="count">2</span><h3>Championnats de France Espoirs</h3><p>2016 · 2025</p><small>Centre de formation UBB</small></article>
+        <article class="ubb-history-trophy"><span class="count">1</span><h3>Champion de France SuperSevens</h3><p>2026</p><small>Union Bordeaux Bègles</small></article>
+      </div>
+      <div class="ubb-history-heritage" aria-label="Détail des titres des clubs fondateurs">
+        <div><span>7 titres · Stade Bordelais</span><p>1899 · 1904 · 1905 · 1906 · 1907 · 1909 · 1911</p></div>
+        <div><span>2 titres · CABBG</span><p>1969 · 1991</p></div>
+      </div>
+      <ol class="ubb-history-timeline" aria-label="Dates clés de l’histoire de l’UBB">
+        <li><time datetime="2006">2006</time><h3>L’union fait la force</h3><p>Le Stade Bordelais et le CABBG se rapprochent. L’UBB voit le jour.</p></li>
+        <li><time datetime="2011">2011</time><h3>Le retour en Top 14</h3><p>L’Union Bordeaux Bègles accède à l’élite du rugby français.</p></li>
+        <li><time datetime="2024">2024</time><h3>Première finale</h3><p>L’UBB dispute la première finale de Top 14 de son histoire.</p></li>
+        <li><time datetime="2025">2025</time><h3>Première étoile européenne</h3><p>Victoire 28–20 contre Northampton en finale de la Coupe d’Europe.</p></li>
+        <li><time datetime="2026">2026</time><h3>Deuxième sacre européen</h3><p>L’UBB conserve son titre européen et remporte le SuperSevens.</p></li>
+      </ol>
+    </section>
+    <section class="club-card">
+      <div class="club-panel"><div><h3>Plus qu'un maillot.</h3><p>Un club, une ville, des tribunes qui chantent. Porte les couleurs du peuple bordelais.</p></div><span class="panel-icon">✦</span></div>
+      <div class="club-panel darkpanel"><div><h3>Rendez-vous à Chaban.</h3><p>Prépare ton prochain match et viens soutenir l'équipe avec les supporters.</p></div><span class="panel-icon">⌂</span></div>
+    </section>
+    <section class="quais-visit" id="concept">
+      <div class="quais-visit-card"><div><h2>Rendez-vous sur les quais</h2><p>Un concept de boutique imaginé au cœur de Bordeaux.<br>Le lieu, l'accueil et les animations font partie de l'expérience.</p></div><a class="btn" href="#produits">Découvrir la boutique</a></div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="#accueil" style="color:white"><img class="crest" src="https://www.ubbrugby.com/application/uploads/idev_resources/2/resources/ubb-2026_quadri.png" alt="Logo officiel de l’UBB à deux étoiles"><span class="brand-name"><strong>UBB</strong><small style="color:#d3d8e4">Boutique des quais</small></span></a><p>Les couleurs du cœur, à Bordeaux et partout ailleurs.</p></div>
+      <div class="footer-col"><h4>La boutique</h4><a href="#produits">Maillots</a><a href="#produits">Vêtements</a><a href="#produits">Accessoires</a><a href="#champions">Champions 2026</a></div>
+      <div class="footer-col"><h4>À votre service</h4><a href="#">Livraison & retours</a><a href="#">Paiement sécurisé</a><a href="#">Nous contacter</a><a href="#">Questions fréquentes</a></div>
+      <div class="footer-col"><h4>Rejoins la tribune</h4><p>Les nouveautés de la boutique et les rendez-vous du club dans ta boîte mail.</p><a href="#">S'inscrire à la newsletter →</a></div>
+    </div>
+    <div class="footer-bottom"><span>Produits et visuels issus de la <a href="https://shop.ubbrugby.com/fr/2-accueil" target="_blank" rel="noopener">boutique officielle UBB</a></span><span>Maquette non officielle · aucun achat réalisé ici · photos du club : <a href="https://www.ubb.link/" target="_blank" rel="noopener">site officiel de l’UBB</a></span><span>Prix et disponibilités susceptibles d’évoluer · Allez Bordeaux ! &nbsp; ★★</span></div>
+  </footer>
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Panier">
+    <div class="drawer-head"><h3>Ton panier</h3><button class="close" id="closeDrawer" aria-label="Fermer">×</button></div>
+    <div class="cart-progress"><span id="shipMessage">Ajoute un article au panier pour commencer.</span><div class="progress-bar"><span id="shipProgress"></span></div></div>
+    <div class="cart-lines" id="cartLines"><div class="empty">Ton panier est vide.<br>À toi de le remplir aux couleurs de l'UBB.</div></div>
+    <div class="cart-foot"><div class="subtotal"><span>Sous-total</span><span id="subtotal">0,00 €</span></div><button class="checkout" id="checkout">Passer à la commande</button></div>
+  </aside>
+  <div class="toast" id="toast">Article ajouté au panier</div>
+  <script src="catalog-data.js"></script>
+  <script src="catalog.js"></script>
+  <script>
+    const fallbackProducts = [
+      {id:1776,name:"Calendrier de l'Avent UBB",cat:'Sélection Cadeaux de Noël',group:'Accessoires',price:5,old:10,image:'https://shop.ubbrugby.com/6333-medium_default/calendrier-de-l-avent-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6],isNew:true,featuredRank:0},
+      {id:1744,name:'Pull Noël UBB',cat:'Sélection Cadeaux de Noël · Textile',group:'Textile',price:49,image:'https://shop.ubbrugby.com/6287-medium_default/pull-noel-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,11,23],isNew:true,featuredRank:1},
+      {id:1800,name:'Casquette 59FIFTY Tonal UBB - New Era',cat:'New Era · Accessoires',group:'Accessoires',price:39,image:'https://shop.ubbrugby.com/7129-medium_default/casquette-tonal-59fifty-ubb-new-era.jpg',badge:'NEW ERA',tag:'Nouveauté',categories:[6,32,68,72],isNew:true,featuredRank:2},
+      {id:1805,name:'Casquette Rhinestone 9FORTY UBB - New Era',cat:'New Era · Accessoires',group:'Accessoires',price:37,image:'https://shop.ubbrugby.com/6378-medium_default/casquette-rhinestone-wmns-9forty-ubb-new-era.jpg',badge:'NEW ERA',tag:'Nouveauté',categories:[6,32,68,72],isNew:true,featuredRank:3},
+      {id:1796,name:'Casquette Trucker blanche UBB - New Era',cat:'New Era · Accessoires',group:'Accessoires',price:31,image:'https://shop.ubbrugby.com/7133-medium_default/casquette-core-trucker-ubb-new-era.jpg',badge:'NEW ERA',tag:'Nouveauté',categories:[6,32,68,72],isNew:true,featuredRank:4},
+      {id:1811,name:'Bonnet Sports Knit UBB - New Era',cat:'New Era · Accessoires',group:'Accessoires',price:32,image:'https://shop.ubbrugby.com/7125-medium_default/bonnet-sports-knit-ubb-new-era.jpg',badge:'NEW ERA',tag:'Nouveauté',categories:[6,68,72,80],isNew:true,featuredRank:5},
+      {id:1550,name:'Casquette blanche 19Twenty UBB - New Era',cat:'New Era · Accessoires',group:'Accessoires',price:42,image:'https://shop.ubbrugby.com/6081-medium_default/casquette-blanche-19twenty-ubb-new-era.jpg',badge:'NEW ERA',tag:'Sélection',categories:[6,32,68,72],featuredRank:6},
+      {id:1930,name:'Polo ivoire 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:45,image:'https://shop.ubbrugby.com/6822-medium_default/polo-ivoire-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,40,135],isNew:true,featuredRank:7},
+      {id:1934,name:'Sweat ivoire 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:55,image:'https://shop.ubbrugby.com/6928-medium_default/sweat-ivoire-mixte-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,23,135],isNew:true,featuredRank:8},
+      {id:1938,name:'T-shirt Slub navy 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:30,image:'https://shop.ubbrugby.com/6830-medium_default/t-shirt-slub-navy-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,22,135],isNew:true,featuredRank:9},
+      {id:1931,name:'Polo navy 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:45,image:'https://shop.ubbrugby.com/6823-medium_default/polo-navy-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,40,135],isNew:true,featuredRank:10},
+      {id:1932,name:'T-shirt ivoire oversize 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:35,image:'https://shop.ubbrugby.com/6824-medium_default/t-shirt-ivoire-oversize-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,22,135],isNew:true,featuredRank:11},
+      {id:1933,name:'Veste capuche ivoire femme 20 ans - UBB',cat:'Collection 20 Ans · Femme',group:'Textile',price:55,image:'https://shop.ubbrugby.com/6825-medium_default/veste-capuche-ivoire-femme-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[12,18,135],isNew:true,featuredRank:12},
+      {id:1935,name:'Veste worker washed navy 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:69,image:'https://shop.ubbrugby.com/6827-medium_default/veste-worker-washed-navy-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,47,135],isNew:true,featuredRank:13},
+      {id:1936,name:'Polo Supima navy 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:55,image:'https://shop.ubbrugby.com/6828-medium_default/polo-supima-navy-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,40,135],isNew:true,featuredRank:14},
+      {id:1937,name:'T-shirt Slub blanc 20 ans - UBB',cat:'Collection 20 Ans · Homme',group:'Textile',price:30,image:'https://shop.ubbrugby.com/6829-medium_default/t-shirt-slub-blanc-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,22,135],isNew:true,featuredRank:15},
+      {id:1939,name:'T-shirt femme Slub blanc 20 ans - UBB',cat:'Collection 20 Ans · Femme',group:'Textile',price:30,image:'https://shop.ubbrugby.com/6831-medium_default/t-shirt-20-ans-slub-blanc-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[12,16,135],isNew:true,featuredRank:16},
+      {id:1940,name:'Sweat 1/4 zip Sherpa beige 20 ans - UBB',cat:'Collection 20 Ans · Textile',group:'Textile',price:55,image:'https://shop.ubbrugby.com/7013-medium_default/sweat-14-zip-sherpa-beige-20-ans-ubb.jpg',badge:'COLLECTION 20 ANS',tag:'Nouveauté',categories:[11,12,18,23,135],isNew:true,featuredRank:17},
+      {id:1745,name:'Bonnet Noël UBB',cat:'Sélection Cadeaux de Noël · Accessoires',group:'Accessoires',price:20,image:'https://shop.ubbrugby.com/6288-medium_default/bonne-noel-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6,80],isNew:true,featuredRank:18},
+      {id:1746,name:'Écharpe Noël UBB',cat:'Sélection Cadeaux de Noël · Accessoires',group:'Accessoires',price:20,image:'https://shop.ubbrugby.com/6289-medium_default/echarpe-noel-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6,35],isNew:true,featuredRank:19},
+      {id:1775,name:'Gants laine UBB',cat:'Sélection Cadeaux de Noël · Accessoires',group:'Accessoires',price:22,image:'https://shop.ubbrugby.com/6950-medium_default/gants-laine-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6],isNew:true,featuredRank:20},
+      {id:1777,name:'Set de 10 boules de Noël UBB',cat:'Sélection Cadeaux de Noël · Accessoires',group:'Accessoires',price:19,image:'https://shop.ubbrugby.com/6334-medium_default/set-de-10-boules-de-noel-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6,34],isNew:true,featuredRank:21},
+      {id:1780,name:'Mug Noël UBB',cat:'Sélection Cadeaux de Noël · Accessoires',group:'Accessoires',price:12,image:'https://shop.ubbrugby.com/6341-medium_default/mug-noel-ubb.jpg',badge:'NOËL',tag:'Nouveauté',categories:[95,6,34],isNew:true,featuredRank:22},
+      {id:2,name:'Maillot extérieur 2025/2026',cat:'Maillots',group:'Maillots',price:42.5,old:85,image:'https://shop.ubbrugby.com/5231-medium_default/maillot-exterieur-20252026-ubb-kappa.jpg',badge:'-50 %',tag:'Textile'},
+      {id:3,name:"Polo Champions d'Europe 2026",cat:'Homme · Textile',group:'Textile',price:40,image:'https://shop.ubbrugby.com/6435-medium_default/polo-champions-d-europe-2026-ubb.jpg',badge:'Champions 2026',tag:'Nouveauté'},
+      {id:4,name:'Casquette bicolore Bordeaux',cat:'Accessoires',group:'Accessoires',price:22,image:'https://shop.ubbrugby.com/6387-medium_default/casquette-bicolore-bordeaux-ubb.jpg',badge:'Les essentiels',tag:'Accessoires'},
+      {id:5,name:'Écharpe marine / Bordeaux',cat:'Accessoires',group:'Accessoires',price:16,image:'https://shop.ubbrugby.com/5460-medium_default/echarpe-marine-bordeaux-ubb.jpg',badge:'Jour de match',tag:'Accessoires'},
+      {id:6,name:'Maillot domicile 2025/2026',cat:'Maillots',group:'Maillots',price:42.5,old:85,image:'https://shop.ubbrugby.com/5206-medium_default/maillot-domicile-20252026-ubb-kappa.jpg',badge:'Dernière chance',tag:'Textile'}
+    ];
+    const catalog = window.ubbCatalog || {categories:[],products:fallbackProducts};
+    const categories = catalog.categories || [];
+    const products = catalog.products?.length ? catalog.products : fallbackProducts;
+    const cart = [];
+    let activeFilter = 'Tous';
+    let activeCategoryId = '';
+    let searchTerm = '';
+    const grid = document.getElementById('productGrid');
+    const euro = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const officialURL = value => {try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='shop.ubbrugby.com'?url.href:'#';}catch{return '#';}};
+    function syncChips(){document.querySelectorAll('.chip').forEach(chip=>chip.classList.toggle('active',chip.dataset.filter===activeFilter));}
+    function renderCategoryControls(){
+      const nav=document.getElementById('categoryNav'),select=document.getElementById('categoryFilter'),menu=document.getElementById('categoryMenu');
+      if(!categories.length){nav.innerHTML='<a href="#produits" data-filter="Tous">Toute la collection</a><a href="#produits" data-filter="Maillots">Maillots</a><a href="#produits" data-filter="Textile">Textile</a><a href="#produits" data-filter="Accessoires">Accessoires</a>';menu.innerHTML='<button class="all-categories" type="button" data-category-id="">Toute la boutique</button>';return;}
+      const roots=categories.filter(category=>!category.parentId);
+      nav.innerHTML=roots.map(category=>`<a href="#produits" data-category-id="${category.id}"${/bonnes affaires/i.test(category.name)?' class="special"':''}>${escapeHTML(category.name)}</a>`).join('');
+      select.innerHTML='<option value="">Toutes les catégories</option>'+roots.map(parent=>`<option value="${parent.id}">${escapeHTML(parent.name)}</option>`+categories.filter(child=>Number(child.parentId)===Number(parent.id)).map(child=>`<option value="${child.id}">${escapeHTML(parent.name+' · '+child.name)}</option>`).join('')).join('');
+      const categoryCount=id=>products.filter(product=>(product.categories||[]).map(Number).includes(Number(id))).length;
+      menu.innerHTML=`<button class="all-categories${activeCategoryId?'':' active'}" type="button" data-category-id="">Toute la boutique <span class="category-count">${products.length}</span></button>`+roots.map(parent=>`<section class="category-section"><button class="category-root${Number(activeCategoryId)===Number(parent.id)?' active':''}${/bonnes affaires/i.test(parent.name)?' special':''}" type="button" data-category-id="${parent.id}">${escapeHTML(parent.name)} <span class="category-count">${categoryCount(parent.id)}</span></button><div class="category-children">${categories.filter(child=>Number(child.parentId)===Number(parent.id)).map(child=>`<button class="category-option${Number(activeCategoryId)===Number(child.id)?' active':''}" type="button" data-category-id="${child.id}">${escapeHTML(child.name)} <span class="category-count">${categoryCount(child.id)}</span></button>`).join('')}</div></section>`).join('');
+    }
+    function applyCategory(id){activeCategoryId=id||'';activeFilter='Tous';document.getElementById('categoryFilter').value=activeCategoryId;syncChips();document.querySelectorAll('#categoryNav a').forEach(a=>a.classList.toggle('active',!!activeCategoryId&&Number(a.dataset.categoryId)===Number(activeCategoryId)));closeCategoryMenu();renderProducts();}
+    function openCategoryMenu(){document.getElementById('categoryDrawer').classList.add('open');document.getElementById('categoryBackdrop').style.display='block';document.getElementById('menuToggle').setAttribute('aria-expanded','true');}
+    function closeCategoryMenu(){document.getElementById('categoryDrawer').classList.remove('open');document.getElementById('categoryBackdrop').style.display='none';document.getElementById('menuToggle').setAttribute('aria-expanded','false');}
+    function renderProducts(){
+      let view = products.filter(p => {
+        const productCategories=(p.categories||[]).map(Number);
+        const matchesGroup=activeFilter==='Tous'||p.group===activeFilter
+          ||(activeFilter==='Nouveautés'&&p.isNew)
+          ||(activeFilter==='Collection 20 Ans'&&productCategories.includes(135))
+          ||(activeFilter==='Noël'&&productCategories.includes(95))
+          ||(activeFilter==='New Era'&&productCategories.includes(72))
+          ||(activeFilter==='Bombers Original'&&productCategories.includes(74))
+          ||(activeFilter==='Collection Sweats'&&/\b(sweat|veste)\b/i.test(p.name));
+        const matchesCategory=!activeCategoryId||(p.categories||[]).map(Number).includes(Number(activeCategoryId));
+        const matchesSearch=!searchTerm||`${p.name} ${p.cat||''}`.toLocaleLowerCase('fr').includes(searchTerm);
+        return matchesGroup&&matchesCategory&&matchesSearch;
+      });
+      const sort = document.getElementById('sort').value;
+      if(sort==='price-asc') view.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') view.sort((a,b)=>b.price-a.price);
+      if(sort==='featured') view.sort((a,b)=>{
+        const rankA=Number.isFinite(a.featuredRank)?a.featuredRank:Number.POSITIVE_INFINITY;
+        const rankB=Number.isFinite(b.featuredRank)?b.featuredRank:Number.POSITIVE_INFINITY;
+        return rankA-rankB;
+      });
+      document.getElementById('resultCount').textContent = `${view.length} article${view.length>1?'s':''}`;
+      grid.innerHTML = view.length?view.map(p=>{const name=escapeHTML(p.name),img=officialURL(p.image),url=`product.html?id=${encodeURIComponent(p.id)}`;return `<article class="product"><button class="heart" aria-label="Ajouter ${name} aux favoris" data-heart="${p.id}">♡</button><div class="product-image">${p.badge?`<span class="badge">${escapeHTML(p.badge)}</span>`:''}<a class="product-image-link" href="${url}"><img src="${img}" alt="${name}" loading="lazy"></a><a class="quick-add" href="${url}" aria-label="Choisir les options pour ${name}">+</a></div><div class="product-info"><div class="product-cat">${escapeHTML(p.cat||p.group||'UBB')}</div><div class="product-name"><a href="${url}">${name}</a></div><div class="price">${p.old?`<del>${euro(p.old)}</del>`:''}${euro(p.price)}</div><a class="product-detail-link" href="${url}">Voir la fiche produit <span>→</span></a></div></article>`}).join(''):'<div class="empty">Aucun article ne correspond à ta sélection.</div>';
+    }
+    function addToCart(id){const p=products.find(x=>x.id===id); const line=cart.find(x=>x.id===id); if(line) line.qty++; else cart.push({...p,qty:1}); updateCart(); toast(`${p.name} ajouté au panier`);}
+    function removeFromCart(id){const index=cart.findIndex(x=>x.id===id);if(index>=0)cart.splice(index,1);updateCart();}
+    function updateCart(){
+      const count=cart.reduce((a,p)=>a+p.qty,0), total=cart.reduce((a,p)=>a+p.price*p.qty,0);
+      document.getElementById('cartCount').textContent=count; document.getElementById('subtotal').textContent=euro(total);
+      const remaining=Math.max(0,80-total); document.getElementById('shipMessage').textContent=total===0?'Ajoute un article au panier pour commencer.':remaining===0?'Livraison offerte débloquée !':`Plus que ${euro(remaining)} pour profiter de la livraison offerte.`;
+      document.getElementById('shipProgress').style.width=Math.min(100,total/80*100)+'%';
+      document.getElementById('cartLines').innerHTML=cart.length?cart.map(p=>`<div class="cart-line"><img class="cart-thumb" src="${p.image}" alt=""><div><b>${p.name}</b><small>${p.qty} × ${euro(p.price)}</small><button class="remove" data-remove="${p.id}">Retirer</button></div><b>${euro(p.price*p.qty)}</b></div>`).join(''):'<div class="empty">Ton panier est vide.<br>À toi de le remplir aux couleurs de l’UBB.</div>';
+    }
+    function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('backdrop').style.display='block';}
+    function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('backdrop').style.display='none';}
+    let toastTimer; function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+    grid.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)addToCart(Number(a.dataset.add));const h=e.target.closest('[data-heart]');if(h){h.classList.toggle('on');h.textContent=h.classList.contains('on')?'♥':'♡';}});
+    document.getElementById('cartLines').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b)removeFromCart(Number(b.dataset.remove));});
+    document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;activeFilter=b.dataset.filter;activeCategoryId='';document.getElementById('categoryFilter').value='';syncChips();document.querySelectorAll('#categoryNav a').forEach(a=>a.classList.remove('active'));renderProducts();});
+    document.querySelector('[data-promo-filter]').addEventListener('click',e=>{activeFilter=e.currentTarget.dataset.promoFilter;activeCategoryId='';document.getElementById('categoryFilter').value='';syncChips();renderProducts();});
+    document.getElementById('categoryNav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.categoryId)applyCategory(a.dataset.categoryId);else if(a.dataset.filter){activeCategoryId='';activeFilter=a.dataset.filter;syncChips();renderProducts();}});
+    document.getElementById('categoryMenu').addEventListener('click',e=>{const button=e.target.closest('[data-category-id]');if(button)applyCategory(button.dataset.categoryId);});
+    document.getElementById('categoryFilter').addEventListener('change',e=>applyCategory(e.target.value));
+    document.getElementById('menuToggle').addEventListener('click',openCategoryMenu);document.getElementById('closeCategories').addEventListener('click',closeCategoryMenu);document.getElementById('categoryBackdrop').addEventListener('click',closeCategoryMenu);
+    document.getElementById('sort').addEventListener('change',renderProducts);
+    document.getElementById('searchToggle').addEventListener('click',()=>{document.getElementById('searchBox').classList.toggle('open');document.getElementById('searchInput').focus();});
+    document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLocaleLowerCase('fr');renderProducts();});
+    document.getElementById('cartToggle').addEventListener('click',openCart);document.getElementById('closeDrawer').addEventListener('click',closeCart);document.getElementById('backdrop').addEventListener('click',closeCart);
+    document.getElementById('checkout').addEventListener('click',()=>toast(cart.length?'La commande est en mode démonstration.':'Ton panier est vide.'));
+    const storeTitle = document.title;
+    function syncErrorRoute(){
+      const route = window.location.hash.slice(1).toLocaleLowerCase('fr');
+      const isError = route === 'erreur' || route === '404';
+      document.body.classList.toggle('error-mode',isError);
+      document.title = isError ? 'Erreur 404 — UBB Store' : storeTitle;
+      if(isError) window.scrollTo(0,0);
+    }
+    window.addEventListener('hashchange',syncErrorRoute);
+    window.ubbStoreRoutes = {showError:()=>{window.location.hash='erreur';},goHome:()=>{window.location.hash='accueil';}};
+    renderCategoryControls();
+    renderProducts();
+    syncErrorRoute();
+  </script>
+  <script>
+    (() => {
+      const track = document.getElementById('ubb-carousel-track');
+      if (!track) return;
+      const slides = [...track.querySelectorAll('.ubb-carousel-slide')];
+      const dots = [...document.querySelectorAll('[data-ubb-carousel-dot]')];
+      const carousel = track.closest('.ubb-carousel');
+      let current = 0;
+      let timer = null;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const show = index => {
+        current = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', i === current ? 'false' : 'true'));
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', i === current ? 'true' : 'false'));
+      };
+      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+      const start = () => {
+        if (!timer && !document.hidden && !reducedMotion && slides.length > 1) timer = setInterval(() => show(current + 1), 5000);
+      };
+      document.querySelector('[data-ubb-carousel-prev]')?.addEventListener('click', () => show(current - 1));
+      document.querySelector('[data-ubb-carousel-next]')?.addEventListener('click', () => show(current + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', event => { if (!carousel.contains(event.relatedTarget)) start(); });
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+      start();
+    })();
+  </script>
+</body>
+</html>
